@@ -1,5 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import { AlertCircle, CheckCircle2, ShieldCheck } from '@lucide/vue';
+import Alert from './ui/Alert.vue';
+import Button from './ui/Button.vue';
+import Card from './ui/Card.vue';
+import Input from './ui/Input.vue';
 
 const props = defineProps<{
   labels: {
@@ -63,43 +68,60 @@ async function submit() {
 </script>
 
 <template>
-  <div class="card" style="max-width: 440px; margin: 2rem auto;">
-    <h2 style="margin-top: 0;">{{ isRegister ? labels.register : labels.signIn }}</h2>
+  <Card class="mx-auto mt-8 max-w-md p-6 sm:p-8">
+    <div class="mb-6 flex items-center gap-3">
+      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary">
+        <ShieldCheck class="h-5 w-5" />
+      </div>
+      <div>
+        <h1 class="text-xl font-bold tracking-tight">
+          {{ isRegister ? labels.register : labels.signIn }}
+        </h1>
+        <p class="text-xs text-muted-foreground">BFF HttpOnly Cookie Session</p>
+      </div>
+    </div>
 
-    <p v-if="errorMsg" style="color: var(--danger); font-size: 0.9rem;">{{ errorMsg }}</p>
-    <p v-if="successMsg" style="color: var(--success); font-size: 0.9rem;">{{ successMsg }}</p>
+    <Alert v-if="errorMsg" variant="destructive" class="mb-4">
+      <AlertCircle class="mt-0.5 h-4 w-4 shrink-0" />
+      <span>{{ errorMsg }}</span>
+    </Alert>
 
-    <form @submit.prevent="submit">
-      <label>
-        {{ labels.email }}
-        <input v-model="email" type="email" required autocomplete="email" />
-      </label>
+    <Alert v-if="successMsg" variant="success" class="mb-4">
+      <CheckCircle2 class="mt-0.5 h-4 w-4 shrink-0" />
+      <span>{{ successMsg }}</span>
+    </Alert>
 
-      <label>
-        {{ labels.password }}
-        <input v-model="password" type="password" required minlength="12" autocomplete="current-password" />
-      </label>
+    <form class="space-y-4" @submit.prevent="submit">
+      <div class="space-y-1.5">
+        <label class="block text-sm font-medium text-foreground">{{ labels.email }}</label>
+        <Input v-model="email" type="email" required autocomplete="email" placeholder="user@garudabase.dev" />
+      </div>
 
-      <label v-if="!isRegister">
-        {{ labels.mfaCode }}
-        <input v-model="mfaCode" type="text" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" />
-      </label>
+      <div class="space-y-1.5">
+        <label class="block text-sm font-medium text-foreground">{{ labels.password }}</label>
+        <Input v-model="password" type="password" required minlength="12" autocomplete="current-password" />
+      </div>
 
-      <button class="btn btn-primary" type="submit" :disabled="loading" style="width: 100%; padding: 0.7rem;">
+      <div v-if="!isRegister" class="space-y-1.5">
+        <label class="block text-sm font-medium text-foreground">{{ labels.mfaCode }}</label>
+        <Input v-model="mfaCode" type="text" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" placeholder="123456" />
+      </div>
+
+      <Button type="submit" :disabled="loading" class="w-full">
         {{ loading ? '...' : (isRegister ? labels.register : labels.signIn) }}
-      </button>
+      </Button>
     </form>
 
-    <div style="margin-top: 1rem; text-align: center; font-size: 0.875rem; color: var(--muted);">
+    <div class="mt-6 flex items-center justify-center gap-2 border-t border-border pt-4 text-sm text-muted-foreground">
       <span>{{ isRegister ? labels.haveAccount : labels.noAccount }}</span>
-      <button
+      <Button
         type="button"
-        class="btn"
-        style="margin-left: 0.5rem;"
+        variant="outline"
+        size="sm"
         @click="isRegister = !isRegister; errorMsg = ''; successMsg = '';"
       >
         {{ isRegister ? labels.signIn : labels.register }}
-      </button>
+      </Button>
     </div>
-  </div>
+  </Card>
 </template>

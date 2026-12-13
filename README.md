@@ -1,6 +1,6 @@
-# GarudaBase — Frontend (Astro SSR + Vue 3)
+# GarudaBase — Frontend (Astro SSR + Vue 3 + Tailwind v4 + shadcn-vue)
 
-Enterprise-grade, security-first **Astro 5 SSR + Vue 3 + TypeScript** frontend template designed to pair seamlessly with any GarudaBase backend (starting with `garudabase/backend-php-symfony`).
+Enterprise-grade, security-first **Astro SSR + Vue 3 + Tailwind CSS v4 + shadcn-vue (Reka UI)** frontend template designed to pair seamlessly with any GarudaBase backend (starting with `garudabase/backend-php-symfony`).
 
 ## Security Features
 

@@ -1,0 +1,33 @@
+<script setup lang="ts">
+import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from '../../lib/utils';
+
+const badgeVariants = cva(
+  'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors',
+  {
+    variants: {
+      variant: {
+        default: 'border-primary/40 bg-primary/15 text-primary',
+        secondary: 'border-border bg-secondary text-secondary-foreground',
+        destructive: 'border-destructive/40 bg-destructive/15 text-red-400',
+      },
+    },
+    defaultVariants: {
+      variant: 'secondary',
+    },
+  },
+);
+
+type BadgeVariants = VariantProps<typeof badgeVariants>;
+
+const props = defineProps<{
+  variant?: BadgeVariants['variant'];
+  class?: string;
+}>();
+</script>
+
+<template>
+  <span :class="cn(badgeVariants({ variant }), props.class)">
+    <slot />
+  </span>
+</template>
