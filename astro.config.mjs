@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import vue from '@astrojs/vue';
 import node from '@astrojs/node';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   output: 'server',
@@ -8,6 +9,9 @@ export default defineConfig({
     mode: 'standalone',
   }),
   integrations: [vue()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
   security: {
     checkOrigin: true,
   },

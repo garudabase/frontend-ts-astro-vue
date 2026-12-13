@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
+import { Laptop, LogOut, Trash2 } from '@lucide/vue';
+import Button from './ui/Button.vue';
+import Card from './ui/Card.vue';
 
 interface SessionItem {
   id: string;
@@ -55,29 +58,42 @@ onMounted(loadSessions);
 </script>
 
 <template>
-  <div class="card">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-      <h3 style="margin: 0;">{{ labels.activeSessions }}</h3>
-      <div style="display: flex; gap: 0.5rem;">
-        <button class="btn btn-danger" type="button" @click="revokeAll">{{ labels.revokeAll }}</button>
-        <button class="btn" type="button" @click="logout">{{ labels.signOut }}</button>
+  <Card class="p-6">
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <h2 class="text-lg font-semibold tracking-tight">{{ labels.activeSessions }}</h2>
+      <div class="flex items-center gap-2">
+        <Button variant="destructive" size="sm" type="button" @click="revokeAll">
+          <Trash2 class="h-3.5 w-3.5" />
+          {{ labels.revokeAll }}
+        </Button>
+        <Button variant="outline" size="sm" type="button" @click="logout">
+          <LogOut class="h-3.5 w-3.5" />
+          {{ labels.signOut }}
+        </Button>
       </div>
     </div>
 
-    <p v-if="loading" style="color: var(--muted);">Loading...</p>
+    <p v-if="loading" class="text-sm text-muted-foreground">Loading...</p>
 
-    <div v-else style="display: grid; gap: 0.75rem;">
+    <div v-else class="space-y-3">
       <div
         v-for="s in sessions"
         :key="s.id"
-        style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; border: 1px solid var(--border); border-radius: 0.5rem;"
+        class="flex items-center justify-between gap-4 rounded-lg border border-border bg-background/60 p-4"
       >
-        <div>
-          <div style="font-size: 0.875rem; font-weight: 600;">{{ s.ip_address ?? 'unknown' }}</div>
-          <div style="font-size: 0.75rem; color: var(--muted);">{{ s.user_agent ?? 'N/A' }}</div>
+        <div class="flex items-start gap-3">
+          <div class="mt-0.5 rounded-md bg-secondary p-2 text-muted-foreground">
+            <Laptop class="h-4 w-4" />
+          </div>
+          <div>
+            <div class="text-sm font-medium text-foreground">{{ s.ip_address ?? 'unknown' }}</div>
+            <div class="text-xs text-muted-foreground">{{ s.user_agent ?? 'N/A' }}</div>
+          </div>
         </div>
-        <button class="btn btn-danger" type="button" @click="revoke(s.id)">{{ labels.revoke }}</button>
+        <Button variant="destructive" size="sm" type="button" @click="revoke(s.id)">
+          {{ labels.revoke }}
+        </Button>
       </div>
     </div>
-  </div>
+  </Card>
 </template>
