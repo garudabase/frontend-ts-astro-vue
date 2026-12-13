@@ -14,7 +14,7 @@ Enterprise-grade, security-first **Astro SSR + Vue 3 + Tailwind CSS v4 + shadcn-
   - `/app/roles` — Roles & Permissions management
   - `/app/audit-logs` — Paginated Audit Logs viewer
 - **Strict Security Headers & CSRF**: `src/middleware.ts` enforces `CSP`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and Astro's `checkOrigin: true`.
-- **Production & CI**: Multi-stage `Dockerfile` (`node:24-alpine`), `/api/health` probe, Vitest unit tests, `astro check`, and Trivy CVE scanning.
+- **Production & CI**: Multi-stage `Dockerfile` (`node:24-alpine`), `/api/health` probe, Vitest unit/BFF tests (`npm test`), Playwright E2E tests (`npm run test:e2e`), `astro check`, and Trivy CVE scanning.
 
 ## Quick Start
 
@@ -22,4 +22,10 @@ Enterprise-grade, security-first **Astro SSR + Vue 3 + Tailwind CSS v4 + shadcn-
 cp .env.example .env
 npm install
 npm run dev
+
+# Run checks & tests
+npm run check
+npm test
+npm run build
+npm run test:e2e
 ```
