@@ -74,6 +74,12 @@ const MESSAGES = {
     currentPassword: 'Current Password',
     updatePassword: 'Update Password',
     passwordChangedOk: 'Password changed successfully.',
+    usersTitle: 'Users',
+    resetMfa: 'Reset MFA',
+    forcePasswordReset: 'Force Password Reset',
+    resetMfaConfirm: 'Disable MFA and revoke all active sessions for this user?',
+    forceResetConfirm: 'Randomize password, revoke all sessions, and email a password reset token to this user?',
+    actionSuccess: 'Action completed successfully.',
   },
   id: {
     appTitle: 'Portal Enterprise GarudaBase',
@@ -136,6 +142,12 @@ const MESSAGES = {
     currentPassword: 'Kata Sandi Saat Ini',
     updatePassword: 'Perbarui Kata Sandi',
     passwordChangedOk: 'Kata sandi berhasil diubah.',
+    usersTitle: 'Pengguna',
+    resetMfa: 'Reset MFA',
+    forcePasswordReset: 'Paksa Reset Sandi',
+    resetMfaConfirm: 'Nonaktifkan MFA dan cabut semua sesi aktif pengguna ini?',
+    forceResetConfirm: 'Acak kata sandi, cabut semua sesi, dan kirim token reset ke email pengguna ini?',
+    actionSuccess: 'Aksi berhasil dijalankan.',
   },
 } as const;
 

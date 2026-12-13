@@ -4,7 +4,7 @@ import { t, type Locale } from '../lib/i18n';
 
 interface Props {
   title: string;
-  active: 'dashboard' | 'roles' | 'audit-logs';
+  active: 'dashboard' | 'users' | 'roles' | 'audit-logs';
   userEmail: string;
 }
 
@@ -14,6 +14,7 @@ const { title, active, userEmail } = Astro.props;
 
 const navItems = [
   { key: 'dashboard', href: '/app', label: labels.dashboard },
+  { key: 'users', href: '/app/users', label: labels.usersTitle },
   { key: 'roles', href: '/app/roles', label: labels.rolesTitle },
   { key: 'audit-logs', href: '/app/audit-logs', label: labels.auditLogs },
 ] as const;
