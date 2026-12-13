@@ -23,6 +23,7 @@ const props = defineProps<{
 }>();
 
 const isRegister = ref(false);
+const requiresMfa = ref(false);
 const email = ref('');
 const password = ref('');
 const mfaCode = ref('');
@@ -63,7 +64,10 @@ async function submit() {
     });
 
     if (!res.ok) {
-      const err = (await res.json().catch(() => ({}))) as { detail?: string };
+      const err = (await res.json().catch(() => ({}))) as { detail?: string; error_code?: string };
+      if (!isRegister.value && err.error_code === 'auth.mfa_required') {
+        requiresMfa.value = true;
+      }
       errorMsg.value = err.detail ?? `Request failed (${res.status})`;
       return;
     }
@@ -149,9 +153,9 @@ async function submit() {
         </div>
       </div>
 
-      <div v-if="!isRegister" class="space-y-1.5">
+      <div v-if="!isRegister && requiresMfa" class="space-y-1.5">
         <label class="block text-sm font-medium text-foreground">{{ labels.mfaCode }}</label>
-        <Input v-model="mfaCode" type="text" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" placeholder="123456" />
+        <Input v-model="mfaCode" type="text" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" required placeholder="123456" />
       </div>
 
       <Button type="submit" :disabled="loading" class="w-full">
@@ -170,7 +174,7 @@ async function submit() {
         type="button"
         variant="outline"
         size="sm"
-        @click="isRegister = !isRegister; errorMsg = ''; successMsg = '';"
+        @click="isRegister = !isRegister; requiresMfa = false; mfaCode = ''; errorMsg = ''; successMsg = '';"
       >
         {{ isRegister ? labels.signIn : labels.register }}
       </Button>
