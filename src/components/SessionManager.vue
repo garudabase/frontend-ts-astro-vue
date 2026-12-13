@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue';
 import { Laptop, LogOut, Trash2 } from '@lucide/vue';
 import Button from './ui/Button.vue';
 import Card from './ui/Card.vue';
+import Skeleton from './ui/Skeleton.vue';
 
 interface SessionItem {
   id: string;
@@ -73,7 +74,10 @@ onMounted(loadSessions);
       </div>
     </div>
 
-    <p v-if="loading" class="text-sm text-muted-foreground">Loading...</p>
+    <div v-if="loading" class="space-y-3">
+      <Skeleton class="h-16 w-full" />
+      <Skeleton class="h-16 w-full" />
+    </div>
 
     <div v-else class="space-y-3">
       <div

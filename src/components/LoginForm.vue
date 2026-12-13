@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { AlertCircle, CheckCircle2, ShieldCheck } from '@lucide/vue';
+import { computed, ref } from 'vue';
+import { AlertCircle, CheckCircle2, Eye, EyeOff, ShieldCheck } from '@lucide/vue';
 import Alert from './ui/Alert.vue';
 import Button from './ui/Button.vue';
 import Card from './ui/Card.vue';
@@ -18,6 +18,7 @@ const props = defineProps<{
     registeredOk: string;
     forgotPassword: string;
     verifyEmailLink: string;
+    passwordStrength: string;
   };
 }>();
 
@@ -25,9 +26,20 @@ const isRegister = ref(false);
 const email = ref('');
 const password = ref('');
 const mfaCode = ref('');
+const showPassword = ref(false);
 const loading = ref(false);
 const errorMsg = ref('');
 const successMsg = ref('');
+
+const strengthScore = computed(() => {
+  const val = password.value;
+  let score = 0;
+  if (val.length >= 12) score++;
+  if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+  if (/[0-9]/.test(val)) score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+  return score;
+});
 
 async function submit() {
   loading.value = true;
@@ -101,7 +113,40 @@ async function submit() {
 
       <div class="space-y-1.5">
         <label class="block text-sm font-medium text-foreground">{{ labels.password }}</label>
-        <Input v-model="password" type="password" required minlength="12" autocomplete="current-password" />
+        <div class="relative">
+          <Input
+            v-model="password"
+            :type="showPassword ? 'text' : 'password'"
+            required
+            minlength="12"
+            autocomplete="current-password"
+            class="pr-10"
+          />
+          <button
+            type="button"
+            aria-label="Toggle password visibility"
+            class="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground"
+            @click="showPassword = !showPassword"
+          >
+            <EyeOff v-if="showPassword" class="h-4 w-4" />
+            <Eye v-else class="h-4 w-4" />
+          </button>
+        </div>
+
+        <div v-if="isRegister && password.length > 0" class="pt-1">
+          <div class="mb-1 flex justify-between text-[11px] text-muted-foreground">
+            <span>{{ labels.passwordStrength }}</span>
+            <span>{{ strengthScore }}/4</span>
+          </div>
+          <div class="grid grid-cols-4 gap-1">
+            <div
+              v-for="i in 4"
+              :key="i"
+              class="h-1.5 rounded-full transition-colors"
+              :class="i <= strengthScore ? (strengthScore >= 3 ? 'bg-emerald-500' : 'bg-amber-500') : 'bg-secondary'"
+            />
+          </div>
+        </div>
       </div>
 
       <div v-if="!isRegister" class="space-y-1.5">

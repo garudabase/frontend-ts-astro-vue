@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import QRCode from 'qrcode';
-import { AlertCircle, CheckCircle2, QrCode } from '@lucide/vue';
+import { AlertCircle, Check, CheckCircle2, Copy, QrCode } from '@lucide/vue';
 import Alert from './ui/Alert.vue';
 import Button from './ui/Button.vue';
 import Card from './ui/Card.vue';
@@ -13,13 +13,24 @@ const props = defineProps<{
     mfaSetupBtn: string;
     mfaVerifyBtn: string;
     mfaVerifiedOk: string;
+    copy: string;
+    copied: string;
   };
 }>();
 
 const qrDataUrl = ref('');
 const secret = ref('');
 const code = ref('');
+const copied = ref(false);
 const loading = ref(false);
+
+async function copySecret() {
+  await navigator.clipboard.writeText(secret.value);
+  copied.value = true;
+  setTimeout(() => {
+    copied.value = false;
+  }, 2000);
+}
 const errorMsg = ref('');
 const successMsg = ref('');
 
@@ -91,8 +102,14 @@ async function verifyCode() {
     <div v-if="qrDataUrl" class="flex flex-col gap-5 sm:flex-row sm:items-center">
       <img :src="qrDataUrl" alt="TOTP QR Code" class="h-40 w-40 rounded-lg border border-border bg-white p-2" />
       <div class="flex-1 space-y-3">
-        <div class="text-xs text-muted-foreground">
-          Secret: <code class="rounded bg-secondary px-1.5 py-0.5 text-foreground">{{ secret }}</code>
+        <div class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          <span>Secret:</span>
+          <code class="rounded bg-secondary px-1.5 py-0.5 text-foreground">{{ secret }}</code>
+          <Button variant="outline" size="sm" type="button" @click="copySecret">
+            <Check v-if="copied" class="h-3.5 w-3.5 text-emerald-500" />
+            <Copy v-else class="h-3.5 w-3.5" />
+            {{ copied ? labels.copied : labels.copy }}
+          </Button>
         </div>
         <form class="flex gap-2" @submit.prevent="verifyCode">
           <Input v-model="code" type="text" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" placeholder="123456" class="max-w-40" />
