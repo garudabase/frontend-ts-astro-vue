@@ -1,20 +1,55 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --gb-bg: #f8fafc;
+  --gb-fg: #0f172a;
+  --gb-card: #ffffff;
+  --gb-card-fg: #0f172a;
+  --gb-primary: #0284c7;
+  --gb-primary-fg: #ffffff;
+  --gb-secondary: #f1f5f9;
+  --gb-secondary-fg: #1e293b;
+  --gb-muted: #f1f5f9;
+  --gb-muted-fg: #64748b;
+  --gb-destructive: #dc2626;
+  --gb-destructive-fg: #fef2f2;
+  --gb-border: #e2e8f0;
+  --gb-ring: #0284c7;
+}
+
+.dark {
+  --gb-bg: #090d16;
+  --gb-fg: #f1f5f9;
+  --gb-card: #111827;
+  --gb-card-fg: #f1f5f9;
+  --gb-primary: #38bdf8;
+  --gb-primary-fg: #082f49;
+  --gb-secondary: #1e293b;
+  --gb-secondary-fg: #e2e8f0;
+  --gb-muted: #1e293b;
+  --gb-muted-fg: #94a3b8;
+  --gb-destructive: #ef4444;
+  --gb-destructive-fg: #fef2f2;
+  --gb-border: #1e293b;
+  --gb-ring: #38bdf8;
+}
 
 @theme {
-  --color-background: #090d16;
-  --color-foreground: #f1f5f9;
-  --color-card: #111827;
-  --color-card-foreground: #f1f5f9;
-  --color-primary: #38bdf8;
-  --color-primary-foreground: #082f49;
-  --color-secondary: #1e293b;
-  --color-secondary-foreground: #e2e8f0;
-  --color-muted: #1e293b;
-  --color-muted-foreground: #94a3b8;
-  --color-destructive: #ef4444;
-  --color-destructive-foreground: #fef2f2;
-  --color-border: #1e293b;
-  --color-ring: #38bdf8;
+  --color-background: var(--gb-bg);
+  --color-foreground: var(--gb-fg);
+  --color-card: var(--gb-card);
+  --color-card-foreground: var(--gb-card-fg);
+  --color-primary: var(--gb-primary);
+  --color-primary-foreground: var(--gb-primary-fg);
+  --color-secondary: var(--gb-secondary);
+  --color-secondary-foreground: var(--gb-secondary-fg);
+  --color-muted: var(--gb-muted);
+  --color-muted-foreground: var(--gb-muted-fg);
+  --color-destructive: var(--gb-destructive);
+  --color-destructive-foreground: var(--gb-destructive-fg);
+  --color-border: var(--gb-border);
+  --color-ring: var(--gb-ring);
 }
 
 @layer base {
@@ -23,5 +58,6 @@
     color: var(--color-foreground);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 }

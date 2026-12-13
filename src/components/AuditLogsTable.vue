@@ -5,6 +5,7 @@ import Alert from './ui/Alert.vue';
 import Badge from './ui/Badge.vue';
 import Button from './ui/Button.vue';
 import Card from './ui/Card.vue';
+import Skeleton from './ui/Skeleton.vue';
 
 interface AuditItem {
   id: string;
@@ -83,7 +84,11 @@ onMounted(() => load(1));
       <span>{{ errorMsg }}</span>
     </Alert>
 
-    <p v-else-if="loading" class="text-sm text-muted-foreground">Loading...</p>
+    <div v-else-if="loading" class="space-y-2.5">
+      <Skeleton class="h-14 w-full" />
+      <Skeleton class="h-14 w-full" />
+      <Skeleton class="h-14 w-full" />
+    </div>
 
     <div v-else class="space-y-2.5">
       <div
