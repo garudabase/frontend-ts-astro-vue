@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import { t, type Locale } from '@/lib/i18n';
+import { hasPermission } from '@/lib/rbac';
 
 interface Props {
   title: string;
@@ -12,12 +13,14 @@ const locale: Locale = Astro.locals.locale ?? 'en';
 const labels = t(locale);
 const { title, active, userEmail } = Astro.props;
 
-const navItems = [
-  { key: 'dashboard', href: '/app', label: labels.dashboard },
-  { key: 'users', href: '/app/users', label: labels.usersTitle },
-  { key: 'roles', href: '/app/roles', label: labels.rolesTitle },
-  { key: 'audit-logs', href: '/app/audit-logs', label: labels.auditLogs },
+const allNavItems = [
+  { key: 'dashboard', href: '/app', label: labels.dashboard, permission: undefined },
+  { key: 'users', href: '/app/users', label: labels.usersTitle, permission: 'users:read' },
+  { key: 'roles', href: '/app/roles', label: labels.rolesTitle, permission: 'roles:read' },
+  { key: 'audit-logs', href: '/app/audit-logs', label: labels.auditLogs, permission: 'audit:read' },
 ] as const;
+
+const navItems = allNavItems.filter((item) => hasPermission(Astro.locals.user, item.permission));
 ---
 <BaseLayout title={title} fullWidth={true}>
   <div class="flex min-h-screen bg-background text-foreground">
