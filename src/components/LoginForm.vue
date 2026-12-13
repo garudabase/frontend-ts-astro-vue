@@ -13,6 +13,8 @@ const props = defineProps<{
     email: string;
     password: string;
     mfaCode: string;
+    mfaPrompt: string;
+    verifyAndSignIn: string;
     noAccount: string;
     haveAccount: string;
     registeredOk: string;
@@ -65,8 +67,9 @@ async function submit() {
 
     if (!res.ok) {
       const err = (await res.json().catch(() => ({}))) as { detail?: string; error_code?: string };
-      if (!isRegister.value && err.error_code === 'auth.mfa_required') {
+      if (!isRegister.value && !requiresMfa.value && err.error_code === 'auth.mfa_required') {
         requiresMfa.value = true;
+        return;
       }
       errorMsg.value = err.detail ?? `Request failed (${res.status})`;
       return;
@@ -110,57 +113,76 @@ async function submit() {
     </Alert>
 
     <form class="space-y-4" @submit.prevent="submit">
-      <div class="space-y-1.5">
-        <label class="block text-sm font-medium text-foreground">{{ labels.email }}</label>
-        <Input v-model="email" type="email" required autocomplete="email" placeholder="user@garudabase.dev" />
-      </div>
-
-      <div class="space-y-1.5">
-        <label class="block text-sm font-medium text-foreground">{{ labels.password }}</label>
-        <div class="relative">
+      <template v-if="requiresMfa && !isRegister">
+        <p class="text-sm text-muted-foreground">{{ labels.mfaPrompt }}</p>
+        <div class="space-y-1.5">
+          <label class="block text-sm font-medium text-foreground">{{ labels.mfaCode }}</label>
           <Input
-            v-model="password"
-            :type="showPassword ? 'text' : 'password'"
+            v-model="mfaCode"
+            type="text"
+            maxlength="6"
+            pattern="[0-9]{6}"
+            inputmode="numeric"
             required
-            minlength="12"
-            autocomplete="current-password"
-            class="pr-10"
+            autofocus
+            placeholder="123456"
+            class="text-center text-lg tracking-widest"
           />
-          <button
-            type="button"
-            aria-label="Toggle password visibility"
-            class="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground"
-            @click="showPassword = !showPassword"
-          >
-            <EyeOff v-if="showPassword" class="h-4 w-4" />
-            <Eye v-else class="h-4 w-4" />
-          </button>
         </div>
 
-        <div v-if="isRegister && password.length > 0" class="pt-1">
-          <div class="mb-1 flex justify-between text-[11px] text-muted-foreground">
-            <span>{{ labels.passwordStrength }}</span>
-            <span>{{ strengthScore }}/4</span>
-          </div>
-          <div class="grid grid-cols-4 gap-1">
-            <div
-              v-for="i in 4"
-              :key="i"
-              class="h-1.5 rounded-full transition-colors"
-              :class="i <= strengthScore ? (strengthScore >= 3 ? 'bg-emerald-500' : 'bg-amber-500') : 'bg-secondary'"
+        <Button type="submit" :disabled="loading" class="w-full">
+          {{ loading ? '...' : labels.verifyAndSignIn }}
+        </Button>
+      </template>
+
+      <template v-else>
+        <div class="space-y-1.5">
+          <label class="block text-sm font-medium text-foreground">{{ labels.email }}</label>
+          <Input v-model="email" type="email" required autocomplete="email" placeholder="user@garudabase.dev" />
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="block text-sm font-medium text-foreground">{{ labels.password }}</label>
+          <div class="relative">
+            <Input
+              v-model="password"
+              :type="showPassword ? 'text' : 'password'"
+              required
+              minlength="12"
+              autocomplete="current-password"
+              class="pr-10"
             />
+            <button
+              type="button"
+              aria-label="Toggle password visibility"
+              class="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground"
+              @click="showPassword = !showPassword"
+            >
+              <EyeOff v-if="showPassword" class="h-4 w-4" />
+              <Eye v-else class="h-4 w-4" />
+            </button>
+          </div>
+
+          <div v-if="isRegister && password.length > 0" class="pt-1">
+            <div class="mb-1 flex justify-between text-[11px] text-muted-foreground">
+              <span>{{ labels.passwordStrength }}</span>
+              <span>{{ strengthScore }}/4</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1">
+              <div
+                v-for="i in 4"
+                :key="i"
+                class="h-1.5 rounded-full transition-colors"
+                :class="i <= strengthScore ? (strengthScore >= 3 ? 'bg-emerald-500' : 'bg-amber-500') : 'bg-secondary'"
+              />
+            </div>
           </div>
         </div>
-      </div>
 
-      <div v-if="!isRegister && requiresMfa" class="space-y-1.5">
-        <label class="block text-sm font-medium text-foreground">{{ labels.mfaCode }}</label>
-        <Input v-model="mfaCode" type="text" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" required placeholder="123456" />
-      </div>
-
-      <Button type="submit" :disabled="loading" class="w-full">
-        {{ loading ? '...' : (isRegister ? labels.register : labels.signIn) }}
-      </Button>
+        <Button type="submit" :disabled="loading" class="w-full">
+          {{ loading ? '...' : (isRegister ? labels.register : labels.signIn) }}
+        </Button>
+      </template>
     </form>
 
     <div class="mt-4 flex justify-between text-xs text-muted-foreground">
