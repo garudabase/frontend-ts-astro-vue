@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { backendFetch, setAuthCookies } from '../../../lib/bff';
+import { backendFetch, setAuthCookies } from '@/lib/bff';
 
 export const POST: APIRoute = async ({ request, cookies, locals }) => {
   const body = await request.json().catch(() => null);

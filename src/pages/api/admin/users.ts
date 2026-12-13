@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { authenticatedProxy } from '../../../lib/bff';
+import { authenticatedProxy } from '@/lib/bff';
 
 export const GET: APIRoute = async ({ request, cookies, locals }) => {
   const url = new URL(request.url);
