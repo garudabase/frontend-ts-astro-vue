@@ -80,6 +80,10 @@ const MESSAGES = {
     resetMfaConfirm: 'Disable MFA and revoke all active sessions for this user?',
     forceResetConfirm: 'Randomize password, revoke all sessions, and email a password reset token to this user?',
     actionSuccess: 'Action completed successfully.',
+    avatarLabel: 'Profile Avatar',
+    uploadAvatar: 'Upload Avatar',
+    avatarUpdatedOk: 'Avatar updated successfully.',
+    avatarHint: 'JPEG, PNG, or WebP (max 2MB)',
   },
   id: {
     appTitle: 'Portal Enterprise GarudaBase',
@@ -148,6 +152,10 @@ const MESSAGES = {
     resetMfaConfirm: 'Nonaktifkan MFA dan cabut semua sesi aktif pengguna ini?',
     forceResetConfirm: 'Acak kata sandi, cabut semua sesi, dan kirim token reset ke email pengguna ini?',
     actionSuccess: 'Aksi berhasil dijalankan.',
+    avatarLabel: 'Foto Profil',
+    uploadAvatar: 'Unggah Foto',
+    avatarUpdatedOk: 'Foto profil berhasil diperbarui.',
+    avatarHint: 'JPEG, PNG, atau WebP (maks 2MB)',
   },
 } as const;
 
