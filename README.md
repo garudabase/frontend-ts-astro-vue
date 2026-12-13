@@ -2,13 +2,19 @@
 
 Enterprise-grade, security-first **Astro SSR + Vue 3 + Tailwind CSS v4 + shadcn-vue (Reka UI)** frontend template designed to pair seamlessly with any GarudaBase backend (starting with `garudabase/backend-php-symfony`).
 
-## Security Features
+## Features & Security Controls
 
-- **BFF `HttpOnly` Cookie Session**: Tokens stay server-side in `HttpOnly` cookies (`/api/auth/login`, `/api/auth/refresh`, `/api/auth/logout`, `/api/auth/me`) — zero JWT exposure in `localStorage`.
-- **Automatic Refresh Token Rotation**: Middleware/BFF handles transparent token refresh and clears cookies on reuse/revocation.
-- **Zero-JS by Default**: Astro Islands architecture minimizes XSS attack surface; Vue 3 is only hydrated for interactive forms & session management.
+- **BFF `HttpOnly` Cookie Session**: Tokens stay server-side in `HttpOnly` cookies (`/api/auth/*`) — zero JWT exposure in `localStorage`.
+- **2-Step MFA & Password UX**: Conditional 6-digit TOTP challenge screen, password visibility toggle, strength meter, and MFA QR Code setup.
+- **Enterprise App Shell**: Responsive sidebar + mobile drawer filtered by user permissions (`hasPermission`), Dark/Light mode toggle, and `EN`/`ID` i18n switcher.
+- **Complete Security Pages**:
+  - `/login`, `/forgot-password`, `/verify-email`
+  - `/app` — Profile & Avatar upload (`Local` / `S3` via BFF), Change Password, MFA QR Setup, Active Sessions, and ISO 27701 Account Anonymization
+  - `/app/users` — Admin User Management (`Reset MFA`, `Force Password Reset`)
+  - `/app/roles` — Roles & Permissions management
+  - `/app/audit-logs` — Paginated Audit Logs viewer
 - **Strict Security Headers & CSRF**: `src/middleware.ts` enforces `CSP`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and Astro's `checkOrigin: true`.
-- **i18n (`en` / `id`)**: Forwards `Accept-Language` to the backend so RFC 9457 `detail` errors are localized.
+- **Production & CI**: Multi-stage `Dockerfile` (`node:24-alpine`), `/api/health` probe, Vitest unit tests, `astro check`, and Trivy CVE scanning.
 
 ## Quick Start
 
