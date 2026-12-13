@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { authenticatedProxy, clearAuthCookies } from '../../../lib/bff';
+import { authenticatedProxy, clearAuthCookies } from '@/lib/bff';
 
 export const PATCH: APIRoute = async ({ request, cookies, locals }) => {
   const body = await request.json().catch(() => null);

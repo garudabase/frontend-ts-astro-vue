@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { authenticatedProxy } from '../../../../../lib/bff';
+import { authenticatedProxy } from '@/lib/bff';
 
 export const POST: APIRoute = async ({ params, cookies, locals }) => {
   const { id, action } = params;
