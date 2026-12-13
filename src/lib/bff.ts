@@ -94,3 +94,50 @@ export async function refreshSessionIfNeeded(
 
   return data.access_token;
 }
+
+export async function authenticatedProxy(
+  cookies: AstroCookies,
+  locale: Locale,
+  path: string,
+  options: { method?: string; body?: unknown } = {},
+): Promise<Response> {
+  let token = cookies.get(ACCESS_COOKIE)?.value ?? (await refreshSessionIfNeeded(cookies, locale));
+  if (!token) {
+    return new Response(JSON.stringify({ detail: 'Unauthorized' }), {
+      status: 401,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
+  let res = await backendFetch(path, {
+    method: options.method ?? 'GET',
+    body: options.body,
+    accessToken: token,
+    locale,
+  });
+
+  if (res.status === 401) {
+    token = await refreshSessionIfNeeded(cookies, locale);
+    if (!token) {
+      return new Response(JSON.stringify({ detail: 'Unauthorized' }), {
+        status: 401,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+    res = await backendFetch(path, {
+      method: options.method ?? 'GET',
+      body: options.body,
+      accessToken: token,
+      locale,
+    });
+  }
+
+  if (res.status === 204) {
+    return new Response(null, { status: 204 });
+  }
+
+  return new Response(await res.text(), {
+    status: res.status,
+    headers: { 'Content-Type': res.headers.get('Content-Type') ?? 'application/json' },
+  });
+}
