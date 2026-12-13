@@ -16,6 +16,8 @@ const props = defineProps<{
     noAccount: string;
     haveAccount: string;
     registeredOk: string;
+    forgotPassword: string;
+    verifyEmailLink: string;
   };
 }>();
 
@@ -111,6 +113,11 @@ async function submit() {
         {{ loading ? '...' : (isRegister ? labels.register : labels.signIn) }}
       </Button>
     </form>
+
+    <div class="mt-4 flex justify-between text-xs text-muted-foreground">
+      <a href="/forgot-password" class="hover:text-primary hover:underline">{{ labels.forgotPassword }}</a>
+      <a href="/verify-email" class="hover:text-primary hover:underline">{{ labels.verifyEmailLink }}</a>
+    </div>
 
     <div class="mt-6 flex items-center justify-center gap-2 border-t border-border pt-4 text-sm text-muted-foreground">
       <span>{{ isRegister ? labels.haveAccount : labels.noAccount }}</span>
