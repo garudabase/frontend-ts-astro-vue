@@ -6,8 +6,8 @@ const alertVariants = cva('rounded-lg border px-4 py-3 text-sm flex items-start 
   variants: {
     variant: {
       default: 'border-border bg-secondary/50 text-foreground',
-      destructive: 'border-destructive/50 bg-destructive/10 text-red-300',
-      success: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300',
+      destructive: 'border-destructive/50 bg-destructive/10 text-red-700 dark:text-red-300',
+      success: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
     },
   },
   defaultVariants: {
