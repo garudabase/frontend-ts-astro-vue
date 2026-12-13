@@ -32,6 +32,9 @@ jobs:
       - name: Astro & TypeScript strict check
         run: npm run check
 
+      - name: Run Vitest unit tests
+        run: npm test
+
       - name: Production build
         run: npm run build
 
