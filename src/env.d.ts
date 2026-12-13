@@ -7,6 +7,7 @@ declare namespace App {
       id: string;
       email: string;
       full_name?: string | null;
+      avatar_url?: string | null;
       status: string;
       mfa_enabled: boolean;
       roles: string[];
