@@ -41,8 +41,7 @@ test.describe('GarudaBase BFF Auth, 2-Step MFA & RBAC E2E', () => {
     await page.getByPlaceholder('123456').fill('123456');
     await page.getByRole('button', { name: 'Verify & Sign In' }).click();
     await expect(page).toHaveURL(/\/app$/);
-    await expect(page.getByRole('heading', { name: 'Security Dashboard' })).toBeVisible();
-    await expect(page.getByRole('main').getByText('ROLE_SUPER_ADMIN')).toBeVisible();
+    await expect(page.getByText('GarudaBase Zero-Trust BFF Workspace')).toBeVisible();
 
     // Sidebar displays permission-gated admin links
     const nav = page.locator('aside nav');
@@ -50,7 +49,9 @@ test.describe('GarudaBase BFF Auth, 2-Step MFA & RBAC E2E', () => {
     await expect(nav.getByRole('link', { name: 'Roles & Permissions' })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'Audit Logs' })).toBeVisible();
 
-    // Update profile full name
+    // Navigate to /app/profile and update profile full name
+    await nav.getByRole('link', { name: 'Profile' }).click();
+    await expect(page).toHaveURL(/\/app\/profile$/);
     const fullNameInput = page.locator('input[placeholder="Supardi"]');
     await fullNameInput.fill('Garuda Admin Updated');
     await page.getByRole('button', { name: 'Save Profile' }).click();
@@ -75,9 +76,9 @@ test.describe('GarudaBase BFF Auth, 2-Step MFA & RBAC E2E', () => {
     await expect(page).toHaveURL(/\/app\/users$/);
     await expect(page.getByText('member@garudabase.dev')).toBeVisible();
 
-    // Sign out
-    await nav.getByRole('link', { name: 'Security Dashboard' }).click();
-    await expect(page).toHaveURL(/\/app$/);
+    // Sign out from /app/profile
+    await nav.getByRole('link', { name: 'Profile' }).click();
+    await expect(page).toHaveURL(/\/app\/profile$/);
     await page.getByRole('button', { name: 'Sign Out' }).click();
     await expect(page).toHaveURL(/\/login$/);
   });
@@ -90,7 +91,7 @@ test.describe('GarudaBase BFF Auth, 2-Step MFA & RBAC E2E', () => {
 
     await expect(page).toHaveURL(/\/app$/);
     const nav = page.locator('aside nav');
-    await expect(nav.getByRole('link', { name: 'Security Dashboard' })).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Dashboard' })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'Users' })).toHaveCount(0);
     await expect(nav.getByRole('link', { name: 'Roles & Permissions' })).toHaveCount(0);
     await expect(nav.getByRole('link', { name: 'Audit Logs' })).toHaveCount(0);
