@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { AlertCircle, CheckCircle2, Eye, EyeOff, ShieldCheck } from '@lucide/vue';
+import { AlertCircle, CheckCircle2, Eye, EyeOff } from '@lucide/vue';
 import Alert from './ui/Alert.vue';
 import Button from './ui/Button.vue';
 import Card from './ui/Card.vue';
@@ -91,8 +91,12 @@ async function submit() {
 <template>
   <Card class="mx-auto mt-8 max-w-md p-6 sm:p-8">
     <div class="mb-6 flex items-center gap-3">
-      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary">
-        <ShieldCheck class="h-5 w-5" />
+      <div class="flex h-10 w-11 items-center justify-center rounded-lg bg-secondary/70 border border-border px-1.5">
+        <svg viewBox="0 0 66 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-5 w-auto text-foreground" aria-hidden="true">
+          <path d="M24 0L0 22L24 44V33L12 22L24 11V0Z" fill="#38BDF8" />
+          <path d="M42 0L66 22L42 44V33L54 22L42 11V0Z" fill="#0284C7" />
+          <path d="M33 11L44 22L33 33L22 22L33 11Z" fill="currentColor" />
+        </svg>
       </div>
       <div>
         <h1 class="text-xl font-bold tracking-tight">
