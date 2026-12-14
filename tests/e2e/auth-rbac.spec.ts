@@ -74,7 +74,7 @@ test.describe('GarudaBase BFF Auth, 2-Step MFA & RBAC E2E', () => {
     // Navigate to /app/users
     await nav.getByRole('link', { name: 'Users' }).click();
     await expect(page).toHaveURL(/\/app\/users$/);
-    await expect(page.getByText('member@garudabase.dev')).toBeVisible();
+    await expect(page.getByRole('table').getByText('member@garudabase.dev')).toBeVisible();
 
     // Sign out from /app/profile
     await nav.getByRole('link', { name: 'Profile' }).click();
