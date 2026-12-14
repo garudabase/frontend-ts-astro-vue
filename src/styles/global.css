@@ -67,3 +67,12 @@
     transition: background-color 0.15s ease, color 0.15s ease;
   }
 }
+
+/* Prevent iOS Safari auto-zoom on input focus (<16px triggers viewport zoom) */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}

@@ -45,11 +45,13 @@ export async function backendFetch(
     accessToken?: string;
     locale?: Locale;
     requestId?: string;
+    headers?: Record<string, string>;
   } = {},
 ): Promise<Response> {
   const headers: Record<string, string> = {
     Accept: 'application/json',
     'Accept-Language': options.locale ?? 'en',
+    ...options.headers,
   };
 
   if (options.body !== undefined) {
@@ -99,7 +101,7 @@ export async function authenticatedProxy(
   cookies: AstroCookies,
   locale: Locale,
   path: string,
-  options: { method?: string; body?: unknown } = {},
+  options: { method?: string; body?: unknown; headers?: Record<string, string> } = {},
 ): Promise<Response> {
   let token = cookies.get(ACCESS_COOKIE)?.value ?? (await refreshSessionIfNeeded(cookies, locale));
   if (!token) {
@@ -114,6 +116,7 @@ export async function authenticatedProxy(
     body: options.body,
     accessToken: token,
     locale,
+    headers: options.headers,
   });
 
   if (res.status === 401) {
@@ -129,6 +132,7 @@ export async function authenticatedProxy(
       body: options.body,
       accessToken: token,
       locale,
+      headers: options.headers,
     });
   }
 
