@@ -14,7 +14,7 @@
   "keywords": [],
   "type": "module",
   "dependencies": {
-    "@astrojs/node": "^11.2.0",
+    "@astrojs/node": "^11.2.1",
     "@astrojs/vue": "^7.1.7",
     "@lucide/vue": "^1.91.0",
     "@tailwindcss/vite": "^4.3.5",
